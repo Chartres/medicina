@@ -1,5 +1,5 @@
 {
-  "synced": "2026-11-28",
+  "synced": "2026-11-30",
   "hashes": {
     "contract": "e16c5483fe17c879",
     "rules": "b5cf30a066fed5d6",
@@ -8,9 +8,9 @@
     "walk": "c1c1860f6af3e51d",
     "signature": "2cd6239b77548509",
     "fw-signature": "a80512819bc8e237",
-    "fw-taste": "54a07d980ba299e7",
+    "fw-taste": "456889257cc0cd6f",
     "fw-mobile": "1c020d169ddd3444",
     "voice": "7d7c8f7876d03bb1",
-    "deslop": "b6f08aa64b61a99e"
+    "deslop": "70cf937d4c647004"
   }
 }

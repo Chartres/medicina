@@ -214,6 +214,15 @@ Then **look at the screenshots** (`shots/<slug>/desk-<track>-<i>.png`, `phone-�
 see what the `tip` says? Is anything overlapping, clipped, lost against the background, or
 misleading? Would a student mistake this step for its neighbour? Fix the model, not the text.
 
+The same shots, the thumbnail included, get a **visual-slop pass**: the picture's counterpart of
+the de-slop check on the text, graded 0–4 the same way, and a lesson ships at 0–1. Look for what
+makes a model read as generated: decoration that teaches nothing, a colour that carries no
+meaning, every part drawn at the same weight so nothing leads the eye, a generic clip-art look
+where the course draws a lithographic plate, a thumbnail that does not say which lesson this is. In an interactive session on Pavol's machine run the `/eye` skill on `shots/<slug>/`
+when it is installed; otherwise do the pass yourself with that single aim. Fix each finding in
+the model, or say in the hand-back why it stays. A screen with text needs both passes, this one
+and the attack below.
+
 Then have the content attacked: every claim that is false, misleading, unsupported, or differs
 from the workbook gets a source and a corrected Czech sentence of the same length and level, and
 so does anything the model would teach wrongly. Check numbers, absolutes, causal "protože",
@@ -250,7 +259,8 @@ LESSON_SLUG: <slug>
 **When the builder runs you** (its prompt says so) there is no browser, no audio and no git for
 you: run typecheck, tests and build, do the attack pass yourself, and end with the `LESSON_SLUG`
 line. The builder then makes the narration, runs the walk-through, and calls you again with the
-check report or with the screenshots to look at. It commits and publishes; you do not. Once the
+check report or with the screenshots for the look and the visual-slop pass of step 7. It commits
+and publishes; you do not. Once the
 checks are green it merges without anyone reading the lesson and lists it for members, marked as
 not yet read by a person. Your attack pass and your fact test are therefore the last check before
 a learner sees it.
