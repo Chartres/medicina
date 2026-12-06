@@ -152,6 +152,19 @@ export function isAutomatedBrowser(nav?: { webdriver?: boolean; userAgent?: stri
   return nav.webdriver === true || (BOT_UA.test(ua) && !PHONE_UA.test(ua))
 }
 
+/** Host of the referring page (no path, no query: privacy); '' for none, unparseable, or our own host. */
+export function referrerHost(
+  referrer: string = (globalThis as { document?: { referrer?: string } }).document?.referrer ?? '',
+  hostname: string = (globalThis as { location?: { hostname?: string } }).location?.hostname ?? '',
+): string {
+  try {
+    const h = new URL(referrer).hostname
+    return h === hostname ? '' : h
+  } catch {
+    return ''
+  }
+}
+
 export function createFlywheelClient(config: FlywheelClientConfig): FlywheelClient {
   const { app, supabase = null, storage } = config
   const now = config.now ?? (() => new Date().toISOString())
@@ -176,7 +189,9 @@ export function createFlywheelClient(config: FlywheelClientConfig): FlywheelClie
   }
 
   const track: FlywheelClient['track'] = (event, props = {}) => {
-    insert('events', buildEventRow(app, event, props, resolveIds(storage), flywheelUid, now()))
+    // page_view carries the referrer host so first-party data shows who sends visitors (Cloudflare's free plan hides it)
+    const p = event === 'page_view' && props.ref === undefined ? { ...props, ref: referrerHost() } : props
+    insert('events', buildEventRow(app, event, p, resolveIds(storage), flywheelUid, now()))
   }
 
   return {
