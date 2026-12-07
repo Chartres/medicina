@@ -1,4 +1,4 @@
--- Proof of the rules in supabase/migrations/20261111_medicina_requests.sql.
+-- Proof of the rules in Chartres/flywheel supabase/migrations/20261111120000_medicina_requests.sql.
 --
 -- One DO block = one statement = one transaction. It makes three throwaway users, runs every
 -- check as the role and JWT a real client would have, and ALWAYS ends by raising an exception

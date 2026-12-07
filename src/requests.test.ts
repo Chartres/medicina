@@ -34,7 +34,7 @@ describe('attachmentPath', () => {
     const uid = '0b0e4a52-6f0c-4f0e-9b7a-1c2d3e4f5a6b', id = '9f8e7d6c-5b4a-4c3d-8e2f-1a0b9c8d7e6f'
     const p = attachmentPath(uid, id, 7)
     expect(p).toBe(`${uid}/${id}/7.jpg`)
-    // the same expression as in supabase/migrations/20261111_medicina_requests.sql
+    // the same expression as in Chartres/flywheel supabase/migrations/20261111120000_medicina_requests.sql
     expect(p).toMatch(new RegExp(`^${uid}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-7]\\.jpg$`))
   })
 })

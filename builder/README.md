@@ -133,7 +133,7 @@ Settings: `MEDICINA_BUILDER_MODEL` (default `claude-fable-5-1`; `claude-opus-5-5
 
 ## What the builder expects from the rest of the repository
 
-- The queue is `public.medicina_requests` as in `supabase/migrations/`, with `updated_at` moved by a trigger.
+- The queue is `public.medicina_requests` as in Chartres/flywheel `supabase/migrations/`, with `updated_at` moved by a trigger.
   Attachments are `<user id>/<request id>/<name>.jpg|png|webp` in the private bucket `medicina-requests`.
 - A lesson is exactly the four paths in step 7 and is found without editing a shared file.
 - `node voice/dump.mjs <slug>`, `voice/build.py <slug>` (reads `MEDICINA_VOICE_MODELS`) and
