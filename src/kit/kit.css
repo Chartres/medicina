@@ -84,6 +84,7 @@ details>:last-child{margin-bottom:18px}
 .slab{border:0;background:var(--ink);color:var(--bg);font-weight:600;border-radius:4px;min-height:48px;padding:0 22px}
 .quiet{border:0;background:var(--fill);border-radius:4px;min-height:44px;padding:0 16px}
 .back{margin-bottom:14px}
+.wide{display:block;width:100%;margin:0 0 18px}
 .quiet[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .say{background:var(--mark);box-shadow:0 0 0 3px var(--mark);border-radius:2px}
 .cardhead{display:flex;align-items:center;gap:12px;margin:0 0 12px}
