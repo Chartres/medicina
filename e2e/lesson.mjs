@@ -179,6 +179,22 @@ try {
         assert.equal(await page.locator(`.lesson[href="/${slug}/"] .prog`).count(), access === 'public' ? 1 : 0, 'home page listing')
         await page.screenshot({ path: `${dir}shots/${slug}/desk-home.png` })
       } else {
+        // Prohlížej on a phone: a full-width "Další" walks the track step by step; at its end it offers the self-test
+        for (const tr of tracks.filter((x) => x.n > 1)) {
+          await lesson.evaluate((id) => { app.setTrack(id); app.setT(0) }, tr.id)
+          const box = await lesson.locator('#stepNext').boundingBox()
+          assert.ok(box && box.width >= viewport.width - 2 * 40 && box.height >= 48, `${tr.id}: Další is not a full-width thumb target ` + JSON.stringify(box))
+          for (let i = 1; i < tr.n; i++) {
+            assert.match(await lesson.textContent('#stepNext'), new RegExp('^Další: ' + tr.names[i].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))
+            await lesson.click('#stepNext')
+            assert.equal((await lesson.textContent('#name')).trim(), tr.names[i])
+          }
+          assert.equal((await lesson.textContent('#stepNext')).trim(), 'Teď si to ověř')
+          if (tr === tracks.find((x) => x.n > 1)) { await lesson.locator('#stepNext').scrollIntoViewIfNeeded(); await shot('track-end') }
+          await lesson.click('#stepNext')
+          assert.equal(await lesson.evaluate(() => app.step), 'find')
+          await lesson.evaluate(() => app.setStep('explore'))
+        }
         for (const st of ['find', 'name', 'order']) if (await lesson.isVisible(`[data-step=${st}]`)) { await lesson.click(`[data-step=${st}]`); await page.waitForTimeout(300); await shot('step-' + st) }
       }
       await page.close()

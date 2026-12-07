@@ -14,6 +14,7 @@ const WORDS = {
   back: 'Zpět na celý model', partsTitle: 'Části modelu', tapPart: 'Ťukni v modelu na tečku, která k ní patří.', spot: 'část modelu',
   whichStep: 'Která fáze to je?', orderTitle: 'Jak jdou fáze po sobě?', findStep: 'Posuň čas tam, kde tahle fáze probíhá, a potvrď.',
   later: 'Hledaná fáze je později.', earlier: 'Hledaná fáze je dřív.', whichPart: 'Která část to je?',
+  next: 'Další', selfTest: 'Teď si to ověř',
 }
 const ZE = new Set([4, 6, 7, 14, 16, 17]) // "ze čtyř, ze šesti, ze sedmi…"
 /** A heading as it reads inside a sentence: "Profáze I" → "profáze I", but "G₁ fáze" and "DNA" stay. */
@@ -74,6 +75,7 @@ function page(def, W) {
     <p class="label" id="count"></p>
     <h2 id="name"></h2>
     <p class="tip" id="tip"></p>
+    <button class="slab wide" id="stepNext"></button>
     <details id="dWhat"><summary>Co se děje</summary>
       <p id="desc"></p>
       <p class="q" id="ques"></p>
@@ -241,6 +243,7 @@ export function mount(def, root, hooks = {}) {
       segIdx = i; if (step === 'explore') emit(`seen/${track.id}/${i}`)
       $('count').textContent = n > 1 ? `${track.label}, krok ${i + 1} ${ZE.has(n) ? 'ze' : 'z'} ${n}` : track.label
       voice.words = []; voice.cur = -1; wrap($('name'), seg.name); wrap($('tip'), seg.tip); wrap($('desc'), seg.desc); $('etym').textContent = seg.etym
+      $('stepNext').textContent = i < n - 1 ? `${W.next}: ${segs()[i + 1].name}` : W.selfTest
       $('ques').textContent = seg.q; $('ans').textContent = seg.a; $('ans').hidden = true; $('showAns').hidden = false;
       [...$('phases').children].forEach((b, k) => { b.className = k < i ? 'past' : k === i ? 'now' : ''; b.setAttribute('aria-current', k === i ? 'step' : 'false') })
       if (focus) $('cardPhase').textContent = n > 1 ? seg.name : ''
@@ -394,6 +397,8 @@ export function mount(def, root, hooks = {}) {
     if (voice.on) { if (!playing) voice.audio.pause(); else if (voice.seg === locate(t).i && voice.audio.currentTime > 0 && !voice.audio.ended) voice.audio.play(); else startClip(locate(t).i) }
     syncUI()
   }
+  // the thumb's way through a track; at its end the learner is offered the first self-test (Najdi)
+  $('stepNext').onclick = () => { const i = locate(t).i; if (i < segs().length - 1) setT(segStart(i + 1) + .0005); else setStep('find') }
   $('showAns').onclick = () => { $('ans').hidden = false; $('showAns').hidden = true; emit(`ans/${track.id}/${segIdx}`) }
   document.querySelectorAll('[name=theme]').forEach((r) => r.onchange = () => { theme = r.value; document.body.dataset.theme = theme; hooks.onTheme?.(theme); paintSwatches(); if (step === 'order') resetOrder() })
   document.querySelectorAll('[data-layer]').forEach((c) => c.onchange = () => { layers[c.dataset.layer] = c.checked; spotsKey = '' })
