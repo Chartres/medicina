@@ -13,5 +13,5 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   gate:
-    uses: Chartres/flywheel-ci/.github/workflows/web-gate.yml@main
+    uses: Chartres/flywheel-ci/.github/workflows/web-gate.yml@ci-pin-scanners
     secrets: inherit
