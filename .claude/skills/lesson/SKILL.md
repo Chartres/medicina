@@ -210,9 +210,13 @@ node e2e/lesson.mjs <slug>    # walks the lesson in Chrome; writes shots/<slug>/
 ```
 
 Then **look at the screenshots** (`shots/<slug>/desk-<track>-<i>.png`, `phone-…`, `card-…`,
-`find-part`, `order-wrong`): a passing run only proves nothing crashed. For every step ask: can I
-see what the `tip` says? Is anything overlapping, clipped, lost against the background, or
-misleading? Would a student mistake this step for its neighbour? Fix the model, not the text.
+`find-part`, `order-wrong`, `phone-track-end`): a passing run only proves nothing crashed. For
+every step ask: can I see what the `tip` says? Is anything overlapping, clipped, lost against the
+background, or misleading? Would a student mistake this step for its neighbour? Fix the model, not
+the text. On a phone the walk goes through each track with a full-width button that reads
+"Další: " and the next step's `name`, and at the track's end offers the self-test; the walk
+clicks through it and checks the button, but only you can see whether a long `name` wraps or
+crowds that button at 390 px. If it does, shorten the name.
 
 The same shots, the thumbnail included, get a **visual-slop pass**: the picture's counterpart of
 the de-slop check on the text, graded 0–4 the same way, and a lesson ships at 0–1. Look for what
