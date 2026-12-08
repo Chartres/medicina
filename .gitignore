@@ -1,6 +1,6 @@
 node_modules
 dist/
-shots/
+/shots/
 voice/models/
 voice/try/
 voice/try_qwen.py
