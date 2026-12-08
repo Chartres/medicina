@@ -34,7 +34,7 @@ export const CFG = {
   ref: 'chgwirzbpspoaoposuwg',
   bucket: 'medicina-requests',
   origin: 'https://github.com/Chartres/medicina.git',
-  github: 'Chartres/medicina',
+  github: 'letokruh/medicina',
   site: 'https://medicina.dravec.org',
   cache,
   tmp: '/private/tmp/medicina-builder',
