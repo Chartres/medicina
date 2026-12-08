@@ -1,7 +1,7 @@
 // "Lekce na přání": a premium member asks for a new lesson (home page) or a change to one
 // (lesson page). The request waits in `medicina_requests`; a builder on Pavol's machine picks it
 // up and moves its status until the lesson is live. Rules (who, how many, which columns) are
-// enforced in the database: Chartres/flywheel supabase/migrations/20261111120000_medicina_requests.sql.
+// enforced in the database: letokruh/flywheel supabase/migrations/20261111120000_medicina_requests.sql.
 import { fw, supabase, type User } from './platform/platform'
 import { onMember } from './platform/members'
 import './requests.css'
