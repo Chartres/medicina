@@ -6,4 +6,6 @@ kind: web
 lang: cs
 license: MIT
 name: Na medicínu
+omit:
+- privacy-page
 slug: medicina
